@@ -1,0 +1,5 @@
+{
+  "name": "DepEd Smart Queue & Admin Manager",
+  "description": "A comprehensive queue management system for DepEd visitors and staff, featuring real-time tracking, department-specific dashboards, and priority handling.",
+  "requestFramePermissions": []
+}

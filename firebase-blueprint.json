@@ -1,0 +1,59 @@
+{
+  "entities": {
+    "Ticket": {
+      "title": "Ticket",
+      "description": "A queue ticket for a visitor at DepEd.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique ticket ID (e.g., FIN-101)" },
+        "ticketNumber": { "type": "integer", "description": "Sequence number for the department" },
+        "department": { "type": "string", "enum": ["HR", "Records", "Finance", "ICT", "Admin"], "description": "The department the visitor is visiting" },
+        "visitorName": { "type": "string", "description": "Name of the visitor" },
+        "visitorId": { "type": "string", "description": "ID number of the visitor" },
+        "purpose": { "type": "string", "description": "Purpose of the visit" },
+        "priorityStatus": { "type": "string", "enum": ["Regular", "Priority"], "description": "Priority status (Priority for Senior/PWD/Pregnant)" },
+        "status": { "type": "string", "enum": ["Waiting", "In Progress", "Completed", "Cancelled"], "description": "Current status of the ticket" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the ticket was issued" },
+        "servedAt": { "type": "string", "format": "date-time", "description": "When the staff started serving the ticket" },
+        "completedAt": { "type": "string", "format": "date-time", "description": "When the transaction was finished" },
+        "servedBy": { "type": "string", "description": "UID of the staff member who served the ticket" }
+      },
+      "required": ["id", "ticketNumber", "department", "visitorName", "priorityStatus", "status", "createdAt"]
+    },
+    "Staff": {
+      "title": "Staff",
+      "description": "A staff member at DepEd.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "name": { "type": "string", "description": "Name of the staff member" },
+        "department": { "type": "string", "enum": ["HR", "Records", "Finance", "ICT", "Admin"], "description": "Assigned department" },
+        "role": { "type": "string", "enum": ["Staff", "Admin"], "description": "User role" }
+      },
+      "required": ["uid", "name", "department", "role"]
+    },
+    "SystemSettings": {
+      "title": "System Settings",
+      "description": "Global system configuration and metadata.",
+      "type": "object",
+      "properties": {
+        "lastResetTimestamp": { "type": "string", "format": "date-time", "description": "The last time the queue was reset" },
+        "resetBy": { "type": "string", "description": "Who performed the last reset" }
+      }
+    }
+  },
+  "firestore": {
+    "/tickets/{ticketId}": {
+      "schema": "Ticket",
+      "description": "Collection of all queue tickets issued today."
+    },
+    "/staff/{staffUid}": {
+      "schema": "Staff",
+      "description": "Collection of staff member profiles."
+    },
+    "/system_settings/{settingId}": {
+      "schema": "SystemSettings",
+      "description": "Global settings and metadata for the system."
+    }
+  }
+}
